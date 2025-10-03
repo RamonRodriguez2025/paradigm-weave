@@ -1,0 +1,150 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Cosmic Blue Theme - Matching Glean AI Playbook */
+    --background: 210 40% 6%; /* #0A0F1A */
+    --foreground: 210 40% 88%; /* #E2E8F0 */
+
+    --card: 215 30% 17%; /* #151A2C */
+    --card-foreground: 210 40% 88%;
+
+    --popover: 215 30% 17%;
+    --popover-foreground: 210 40% 88%;
+
+    --primary: 199 89% 48%; /* #38BDF8 - Cosmic Blue */
+    --primary-foreground: 210 40% 6%;
+
+    --secondary: 215 30% 17%;
+    --secondary-foreground: 210 40% 88%;
+
+    --muted: 215 16% 46%; /* #737D94 */
+    --muted-foreground: 215 16% 46%;
+
+    --accent: 199 89% 48%; /* #38BDF8 */
+    --accent-foreground: 210 40% 6%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 210 40% 88%;
+
+    --border: 0 0% 100% / 0.1; /* rgba(255, 255, 255, 0.1) */
+    --input: 215 30% 17%;
+    --ring: 199 89% 48%;
+
+    --radius: 0.75rem;
+
+    /* Glass effect colors - Cosmic Blue theme */
+    --glass-bg: 215 30% 17%; /* #151A2C */
+    --glass-border: 0 0% 100% / 0.1;
+    --glass-shadow: 210 40% 6%;
+    
+    /* Gradient colors - Cosmic Blue gradients */
+    --gradient-from: 199 89% 48%; /* #38BDF8 */
+    --gradient-via: 200 91% 67%; /* #7DD3FC */
+    --gradient-to: 199 89% 48%;
+
+    /* Category colors - Cosmic Blue variations */
+    --category-productivity: 45 90% 60%;
+    --category-email: 199 89% 48%; /* Primary cosmic blue */
+    --category-sales: 340 75% 60%;
+    --category-calendar: 280 70% 65%;
+    --category-research: 160 70% 55%;
+
+    /* Brand specific colors */
+    --brand-dark: 210 40% 6%; /* #0A0F1A */
+    --brand-surface: 215 30% 17%; /* #151A2C */
+    --brand-light: 210 40% 88%; /* #E2E8F0 */
+    --brand-muted: 215 16% 46%; /* #737D94 */
+    --brand-accent: 199 89% 48%; /* #38BDF8 */
+    --brand-accent-hover: 200 91% 67%; /* #7DD3FC */
+    --brand-border: 0 0% 100% / 0.1;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    background-color: hsl(var(--brand-dark));
+    background-image: 
+      radial-gradient(circle at 10% 10%, hsla(var(--brand-accent), 0.1) 0%, transparent 30%), 
+      radial-gradient(circle at 90% 80%, hsla(var(--brand-accent), 0.1) 0%, transparent 40%);
+    min-height: 100vh;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+  }
+}
+
+@layer utilities {
+  .glass-card {
+    background-color: rgba(21, 26, 44, 0.6);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.3s ease;
+  }
+  
+  .glass-card:hover {
+    border-color: rgba(56, 189, 248, 0.4);
+    background-color: rgba(21, 26, 44, 0.8);
+    transform: translateY(-4px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  }
+  
+  .glass-strong {
+    background-color: rgba(21, 26, 44, 0.8);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+  }
+  
+  .gradient-text {
+    background: linear-gradient(to right, #38BDF8, #a7e4ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  .glow-effect {
+    box-shadow: 0 0 40px hsl(var(--brand-accent) / 0.3);
+  }
+  
+  .animate-glow {
+    animation: glow 3s ease-in-out infinite;
+  }
+  
+  .smooth-transition {
+    @apply transition-all duration-300 ease-out;
+  }
+
+  /* Chart container styling */
+  .chart-container {
+    position: relative;
+    height: 280px;
+    max-height: 280px;
+    width: 100%;
+    max-width: 280px;
+    margin: auto;
+  }
+
+  /* Scrollbar styling */
+  ::-webkit-scrollbar { 
+    width: 8px; 
+  }
+  ::-webkit-scrollbar-track { 
+    background: hsl(var(--brand-surface)); 
+  }
+  ::-webkit-scrollbar-thumb { 
+    background: #334155; 
+    border-radius: 10px; 
+  }
+  ::-webkit-scrollbar-thumb:hover { 
+    background: #475569; 
+  }
+}
